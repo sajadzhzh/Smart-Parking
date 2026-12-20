@@ -25,7 +25,6 @@ def on_message(client, userdata, message):
     response = requests.post("http://127.0.0.1:8000/parking/update", json = data)
 
     print(response.status_code)
-    # print(response.json())
     print("------------------------")
 
 client.on_connect = on_connect
