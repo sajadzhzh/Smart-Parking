@@ -1,4 +1,5 @@
 import paho.mqtt.client as mqtt
+import requests
 import json
 
 client = mqtt.Client(
@@ -20,11 +21,12 @@ def on_connect(client, userdata, flags, reason_code, properties):
 
 def on_message(client, userdata, message):
     data = json.loads(message.payload.decode())
-    print("Topic:", message.topic)
-    print(f"Parking ID: {data['parking_id']}")
-    print(f"Distance: {data['distance']}")
-    print(f"Status: {data['status']}")
-    print("-------------------------")
+
+    response = requests.post("http://127.0.0.1:8000/parking/update", json = data)
+
+    print(response.status_code)
+    print(response.json())
+    print("------------------------")
 
 client.on_connect = on_connect
 client.on_message = on_message
