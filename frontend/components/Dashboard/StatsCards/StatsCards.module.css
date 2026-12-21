@@ -1,0 +1,161 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.statCard {
+  min-width: 0;
+  min-height: 155px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+
+  padding: 20px;
+
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  transition: var(--transition);
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconWrapper {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-md);
+}
+
+.cardTitle {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.cardBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.value {
+  color: var(--text-primary);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Colors */
+
+.blue .iconWrapper {
+  color: var(--primary-light);
+  background: var(--primary-muted);
+}
+
+.danger .iconWrapper {
+  color: var(--danger);
+  background: var(--danger-muted);
+}
+
+.success .iconWrapper {
+  color: var(--success);
+  background: var(--success-muted);
+}
+
+.warning .iconWrapper {
+  color: var(--warning);
+  background: var(--warning-muted);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .statCard {
+    min-height: 140px;
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .cardTop {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .iconWrapper {
+    width: 38px;
+    height: 38px;
+  }
+
+  .iconWrapper svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cardTitle {
+    font-size: 11px;
+  }
+
+  .value {
+    font-size: 25px;
+  }
+
+  .description {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 350px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .statCard {
+    min-height: 120px;
+  }
+
+  .cardTop {
+    flex-direction: row;
+    align-items: center;
+  }
+}
