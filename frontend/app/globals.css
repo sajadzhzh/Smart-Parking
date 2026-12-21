@@ -71,3 +71,17 @@ body {
   font-family: "vazir";
 }
 
+.main-content {
+  margin-right: 260px;
+  min-height: 100vh;
+  padding-inline: 24px;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-right: 0;
+    padding: 16px;
+    padding-top: 84px;
+  }
+}

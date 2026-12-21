@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Sidebar from "@/components/SideBar/sideBar";
+import Header from "@/components/Header/Header";
 
 export const metadata: Metadata = {
   title: "پارکینگ هوشمند",
@@ -9,15 +10,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="fa"
-      dir="rtl"
-      className={`h-full antialiased`}
-      scroll-behavior="smooth"
-    >
-      <body className="min-h-full">
+    <html lang="fa" dir="rtl" scroll-behavior="smooth">
+      <body>
         <Sidebar />
-        {children}
+
+        <main className="main-content">
+          <Header />
+          {children}
+        </main>
       </body>
     </html>
   );
