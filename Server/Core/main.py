@@ -1,10 +1,10 @@
-from fastapi import FastAPI, status, Depends, WebSocket, WebSocketDisconnect
-from Models.parking import Parking
+from fastapi import FastAPI, status, Depends, WebSocket, WebSocketDisconnect, Query
+from Models.parking import Parking, ParkingRecordResponse
 from DataBase.connection import engine, get_db
 from DataBase.base import Base
 from Schema.parking import ParkingRecord, ParkingSlot
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import select, desc
 from WebSocket.manager import ConnectionManager
 
 
@@ -73,3 +73,29 @@ async def websocket_endpoint(webSocket: WebSocket):
     except WebSocketDisconnect:
         await manager.disconnect(webSocket)
         print("Client DisConnected!")
+
+@app.get("/parking/slots", status_code=status.HTTP_200_OK, response_model= list[Parking])
+def get_current_status_for_all(db: Session = Depends(get_db)):
+    stmt = select(ParkingSlot)
+
+    parking_slots = db.execute(stmt).scalars().all()
+
+    if parking_slots:
+        return parking_slots
+    else:
+        return []
+
+@app.get("/parking/records/", response_model= list[ParkingRecordResponse])
+def get_parking_history(db: Session= Depends(get_db), limit: int= Query(default= None , gt=0, le=100), offset: int= Query(default=0, ge=0)):
+    if limit:
+        stmt = select(ParkingRecord).limit(limit).offset(offset).order_by(desc(ParkingRecord.created_at))
+
+        record= db.execute(stmt).scalars().all()
+
+        return record
+    else:
+        stmt = select(ParkingRecord).order_by(desc(ParkingRecord.created_at))
+        
+        record= db.execute(stmt).scalars().all()
+        
+        return record
