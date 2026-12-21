@@ -1,3 +1,4 @@
+import ParkingTwin from "@/components/Dashboard/ParkingTwin/ParkingTwin";
 import StatsCards, {
   type ParkingSlotData,
 } from "@/components/Dashboard/StatsCards/StatsCards";
@@ -13,6 +14,7 @@ export default function DashboardPage() {
   return (
     <div>
       <StatsCards slots={demoSlots} />
+      <ParkingTwin slots={demoSlots} />
     </div>
   );
 }

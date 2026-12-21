@@ -1,0 +1,872 @@
+.container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 22px;
+  box-sizing: border-box;
+
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  overflow: hidden;
+}
+
+.container *,
+.container *::before,
+.container *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.titleIcon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--primary-light);
+  background: var(--primary-muted);
+  border: 1px solid #3b82f633;
+  border-radius: var(--radius-md);
+}
+
+.titleGroup h2 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.titleGroup p {
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.liveStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--success);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #22c55e99;
+  animation: livePulse 1.8s infinite;
+}
+
+@keyframes livePulse {
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px #22c55e55;
+  }
+}
+
+/* Game Area */
+
+.gameArea {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 12px;
+
+  overflow: hidden;
+
+  background: #111d27;
+  border: 1px solid #34495a;
+  border-radius: 16px;
+
+  box-shadow:
+    inset 0 0 35px #00000030,
+    0 10px 25px #00000020;
+}
+
+/* Sidewalk */
+
+.topEnvironment {
+  width: 100%;
+  min-width: 0;
+}
+
+.sidewalk {
+  min-height: 52px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 6px 16px;
+
+  color: #c1d0d6;
+
+  background:
+    linear-gradient(#ffffff08, #ffffff08),
+    repeating-linear-gradient(
+      90deg,
+      #52636b 0,
+      #52636b 2px,
+      #43545d 2px,
+      #43545d 52px
+    );
+
+  border: 2px solid #71828a;
+  border-bottom: 5px solid #293942;
+  border-radius: 7px 7px 0 0;
+
+  font-size: 11px;
+}
+
+.planter {
+  width: 36px;
+  height: 32px;
+  flex: 0 0 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #86efac;
+  background: linear-gradient(145deg, #315b46, #193d2e);
+  border: 2px solid #668574;
+  border-radius: 8px;
+
+  box-shadow:
+    inset 0 0 8px #0007,
+    0 2px 5px #0005;
+}
+
+/* Parking Scene */
+
+.parkingScene {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 10px 12px;
+
+  background-color: #263943;
+  background-image:
+    radial-gradient(#ffffff0d 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+
+  background-size: 10px 10px, 45px 45px;
+
+  border-left: 4px solid #52636a;
+  border-right: 4px solid #52636a;
+}
+
+.sceneLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0 4px 12px;
+  color: #b7c7ce;
+  font-size: 10px;
+}
+
+.sceneLabel span:last-child {
+  color: #8fa7b3;
+}
+
+/* Parking Grid */
+
+.parkingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
+}
+
+.parkingSlot {
+  position: relative;
+  min-width: 0;
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 30px 5px 12px;
+
+  overflow: hidden;
+
+  border-left: 2px solid #d4dce044;
+  transition: background 200ms ease;
+}
+
+.parkingSlot:last-child {
+  border-left: none;
+}
+
+.slotNumber {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  color: #e1e9ed;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 4px #000;
+}
+
+.slotLight {
+  position: absolute;
+  top: 11px;
+  left: 9px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+}
+
+.available .slotLight {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.occupied .slotLight {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.error .slotLight {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+/* Car */
+
+.carSprite {
+  position: relative;
+  z-index: 2;
+
+  width: min(68%, 70px);
+  aspect-ratio: 0.52;
+  flex: 0 1 auto;
+
+  min-height: 0;
+
+  border-radius: 25px 25px 17px 17px;
+
+  background: linear-gradient(
+    90deg,
+    #123c76 0%,
+    #2563a9 15%,
+    #4897d8 48%,
+    #2563a9 82%,
+    #123c76 100%
+  );
+
+  border: 2px solid #8bc6f1;
+
+  box-shadow:
+    inset 3px 0 5px #ffffff30,
+    inset -3px 0 5px #0005,
+    0 8px 14px #0009;
+
+  animation: carAppear 400ms ease;
+}
+
+.carRoof {
+  position: absolute;
+  top: 19%;
+  left: 12%;
+  right: 12%;
+  height: 61%;
+
+  background: linear-gradient(
+    90deg,
+    #263e53,
+    #91b2c7 48%,
+    #263e53
+  );
+
+  border: 2px solid #9dc8e0;
+  border-radius: 15px 15px 10px 10px;
+
+  box-shadow: inset 0 0 8px #0008;
+}
+
+.carWindshield {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  right: 4%;
+  height: 30%;
+
+  background: linear-gradient(180deg, #b9e4f8, #34556d);
+  border-radius: 12px 12px 4px 4px;
+}
+
+.carRearWindow {
+  position: absolute;
+  bottom: 5%;
+  left: 4%;
+  right: 4%;
+  height: 26%;
+
+  background: linear-gradient(180deg, #34556d, #a9d3e9);
+  border-radius: 4px 4px 9px 9px;
+}
+
+.carCenterLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #182e40;
+}
+
+.carFrontLights,
+.carRearLights {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.carFrontLights {
+  top: 4%;
+}
+
+.carRearLights {
+  bottom: 4%;
+}
+
+.carFrontLights span,
+.carRearLights span {
+  width: 24%;
+  height: 5px;
+  border-radius: 5px;
+}
+
+.carFrontLights span {
+  background: #e0f2fe;
+  box-shadow: 0 0 7px #bae6fd;
+}
+
+.carRearLights span {
+  background: #ef4444;
+  box-shadow: 0 0 7px #ef4444;
+}
+
+/* Wheels stay inside car boundaries */
+
+.carSprite::before,
+.carSprite::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  top: 24%;
+  width: 8%;
+  height: 18%;
+
+  background: #101820;
+  border: 1px solid #75848c;
+  border-radius: 4px;
+
+  box-shadow: 0 95% 0 #101820;
+}
+
+.carSprite::before {
+  left: -2px;
+}
+
+.carSprite::after {
+  right: -2px;
+}
+
+.carShadow {
+  position: absolute;
+  z-index: -2;
+  inset: 5px 2px -5px;
+
+  background: #0008;
+  border-radius: 25px;
+  filter: blur(7px);
+}
+
+@keyframes carAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Empty Slot */
+
+.emptyParking,
+.errorIcon {
+  width: min(68%, 70px);
+  aspect-ratio: 0.52;
+  flex: 0 1 auto;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  border-radius: 15px;
+}
+
+.emptyParking {
+  color: #a8c0ca;
+  border: 2px dashed #b6c4cc80;
+  background: linear-gradient(145deg, #ffffff0d, #ffffff03);
+  opacity: 0.85;
+}
+
+.emptyParking span {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+}
+
+.emptyParking small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.errorIcon {
+  color: #fbbf24;
+  background: #f59e0b18;
+  border: 2px dashed #f59e0b88;
+}
+
+/* Slot Info */
+
+.slotInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.slotInfo small {
+  color: #c0ccd4;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.available {
+  background: linear-gradient(180deg, #22c55e0c, #22c55e03);
+}
+
+.available .slotInfo {
+  color: #4ade80;
+}
+
+.occupied {
+  background: linear-gradient(180deg, #ef44440c, #ef444403);
+}
+
+.occupied .slotInfo {
+  color: #fca5a5;
+}
+
+.error {
+  background: linear-gradient(180deg, #f59e0b12, #f59e0b03);
+}
+
+.error .slotInfo {
+  color: #fbbf24;
+}
+
+/* Driving Lane */
+
+.drivingLane {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background-color: #202d35;
+  background-image:
+    radial-gradient(#ffffff0b 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+
+  background-size: 10px 10px, 45px 45px;
+
+  border-top: 5px solid #7d898d;
+  border-bottom: 5px solid #7d898d;
+}
+
+.roadLabel {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: #c0ccd2;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.roadMarking {
+  width: 65%;
+  max-width: 500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.roadArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #e3e9e9;
+  opacity: 0.8;
+}
+
+.roadDashedLine {
+  flex: 1;
+  min-width: 0;
+  height: 2px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #e3e9e9 0,
+    #e3e9e9 22px,
+    transparent 22px,
+    transparent 38px
+  );
+
+  opacity: 0.65;
+}
+
+.roadEntry,
+.roadExit {
+  position: absolute;
+  bottom: 7px;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #9fb2bd;
+  font-size: 10px;
+}
+
+.roadEntry {
+  right: 12px;
+}
+
+.roadExit {
+  left: 12px;
+}
+
+/* Bottom Curb */
+
+.bottomCurb {
+  width: 100%;
+  height: 13px;
+
+  display: flex;
+  overflow: hidden;
+
+  background: #78868b;
+  border-top: 2px solid #a6b1b5;
+}
+
+.bottomCurb span {
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid #34434b;
+}
+
+.bottomCurb span:nth-child(even) {
+  background: #e1e4df;
+}
+
+/* Legend */
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+
+  margin-top: 22px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+}
+
+.availableDot {
+  background: var(--success);
+  box-shadow: 0 0 7px #22c55e88;
+}
+
+.occupiedDot {
+  background: var(--danger);
+  box-shadow: 0 0 7px #ef444488;
+}
+
+.errorDot {
+  background: var(--warning);
+  box-shadow: 0 0 7px #f59e0b88;
+}
+
+/* Empty State */
+
+.emptyState {
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #aab8c2;
+  font-size: 13px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .parkingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parkingSlot:nth-child(2n) {
+    border-left: none;
+  }
+
+  .parkingSlot:nth-child(-n + 2) {
+    border-bottom: 2px solid #d4dce044;
+  }
+
+  .parkingSlot {
+    min-height: 235px;
+  }
+
+  .carSprite,
+  .emptyParking,
+  .errorIcon {
+    width: min(48%, 76px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .container {
+    padding: 14px;
+  }
+
+  .sectionHeader {
+    margin-bottom: 18px;
+  }
+
+  .titleGroup {
+    gap: 9px;
+  }
+
+  .titleIcon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .titleGroup h2 {
+    font-size: 13px;
+  }
+
+  .titleGroup p {
+    font-size: 9px;
+  }
+
+  .liveStatus {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .gameArea {
+    padding: 7px;
+  }
+
+  .sidewalk {
+    min-height: 42px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .planter {
+    width: 28px;
+    height: 27px;
+    flex-basis: 28px;
+  }
+
+  .parkingScene {
+    padding: 10px 5px;
+  }
+
+  .sceneLabel {
+    font-size: 9px;
+  }
+
+  .parkingSlot {
+    min-height: 195px;
+    padding: 28px 4px 10px;
+    gap: 9px;
+  }
+
+  .carSprite,
+  .emptyParking,
+  .errorIcon {
+    width: min(55%, 62px);
+  }
+
+  .slotNumber {
+    top: 7px;
+    right: 6px;
+    font-size: 9px;
+  }
+
+  .slotInfo {
+    font-size: 10px;
+  }
+
+  .slotInfo small {
+    font-size: 9px;
+  }
+
+  .drivingLane {
+    min-height: 90px;
+  }
+
+  .roadMarking {
+    width: 58%;
+  }
+
+  .roadArrow svg {
+    width: 19px;
+  }
+
+  .roadEntry,
+  .roadExit {
+    font-size: 9px;
+  }
+
+  .legend {
+    gap: 14px;
+    justify-content: flex-start;
+  }
+
+  .legendItem {
+    font-size: 10px;
+  }
+}
+
+/* Very Small Screens */
+
+@media (max-width: 350px) {
+  .container {
+    padding: 10px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+  }
+
+  .liveStatus {
+    margin-right: 45px;
+  }
+
+  .parkingSlot {
+    min-height: 175px;
+  }
+
+  .carSprite,
+  .emptyParking,
+  .errorIcon {
+    width: 48%;
+  }
+
+  .slotInfo {
+    font-size: 9px;
+  }
+
+  .roadEntry,
+  .roadExit {
+    font-size: 8px;
+  }
+
+  .legend {
+    gap: 10px;
+  }
+}
