@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Sidebar from "@/components/SideBar/sideBar";
 
 export const metadata: Metadata = {
   title: "پارکینگ هوشمند",
@@ -14,7 +15,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`h-full antialiased`}
       scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        <Sidebar />
+        {children}
+      </body>
     </html>
   );
 }

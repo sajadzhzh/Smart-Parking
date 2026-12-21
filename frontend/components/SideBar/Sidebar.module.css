@@ -1,0 +1,169 @@
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px 16px;
+
+  background: var(--background-secondary);
+  border-left: 1px solid var(--border);
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 10px 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  background: var(--primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
+}
+
+.brandInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brandInfo h2 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brandInfo span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Navigation */
+
+.navigation {
+  margin-top: 32px;
+}
+
+.sectionTitle {
+  display: block;
+  padding: 0 12px;
+  margin-bottom: 16px;
+
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: var(--transition);
+}
+
+.menuItem:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.active {
+  color: #fff;
+  background: var(--primary-muted);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.active:hover {
+  background: var(--primary-muted);
+  color: #fff;
+}
+
+/* Connection */
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: auto;
+  padding: 16px 12px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.connectionIcon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--success);
+  background: var(--success-muted);
+  border-radius: var(--radius-md);
+}
+
+.connectionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.connectionInfo > span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.connectionStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--success);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--success);
+}
