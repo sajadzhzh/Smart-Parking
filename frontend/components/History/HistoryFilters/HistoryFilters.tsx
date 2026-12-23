@@ -16,7 +16,6 @@ import {
   Filter,
 } from "lucide-react";
 
-import type { HistoryRecord } from "../HistoryStats/HistoryStats";
 import styles from "./HistoryFilters.module.css";
 
 export type HistoryFilterValues = {
@@ -27,13 +26,19 @@ export type HistoryFilterValues = {
 };
 
 type HistoryFiltersProps = {
-  records: HistoryRecord[];
-  onFilter: (filteredRecords: HistoryRecord[]) => void;
+  onFilter: (filters: HistoryFilterValues) => void;
 };
 
-// تبدیل تاریخ شمسی به شروع روز در منطقه زمانی ایران
-const getTehranStartOfDay = (value: string): Date | null => {
-  if (!value) return null;
+const initialFilters: HistoryFilterValues = {
+  parkingId: "all",
+  status: "all",
+  startDate: "",
+  endDate: "",
+};
+
+// تبدیل تاریخ شمسی به ISO با ساعت شروع روز ایران
+const getTehranStartOfDay = (value: string): string => {
+  if (!value) return "";
 
   const persianDate = new DateObject({
     date: value,
@@ -44,8 +49,7 @@ const getTehranStartOfDay = (value: string): Date | null => {
 
   const date = persianDate.convert(gregorian);
 
-  // ساعت رسمی ایران: UTC+03:30
-  return new Date(
+  const utcDate = new Date(
     Date.UTC(
       date.year,
       date.month.number - 1,
@@ -54,19 +58,28 @@ const getTehranStartOfDay = (value: string): Date | null => {
       -30
     )
   );
+
+  return utcDate.toISOString();
+};
+
+// تبدیل تاریخ شمسی به ISO با ساعت پایان روز ایران
+const getTehranEndOfDay = (value: string): string => {
+  if (!value) return "";
+
+  const startOfDay = getTehranStartOfDay(value);
+
+  const endDate = new Date(
+    new Date(startOfDay).getTime() +
+      24 * 60 * 60 * 1000 -
+      1
+  );
+
+  return endDate.toISOString();
 };
 
 export default function HistoryFilters({
-  records,
   onFilter,
 }: HistoryFiltersProps) {
-  const initialFilters: HistoryFilterValues = {
-    parkingId: "all",
-    status: "all",
-    startDate: "",
-    endDate: "",
-  };
-
   const [filters, setFilters] =
     useState<HistoryFilterValues>(initialFilters);
 
@@ -81,45 +94,25 @@ export default function HistoryFilters({
   };
 
   const handleFilter = () => {
-    const startDate = getTehranStartOfDay(filters.startDate);
+    if (
+      filters.startDate &&
+      filters.endDate &&
+      filters.startDate > filters.endDate
+    ) {
+      return;
+    }
 
-    const endDateStart = getTehranStartOfDay(filters.endDate);
-
-    const endDate = endDateStart
-      ? new Date(endDateStart.getTime() + 24 * 60 * 60 * 1000 - 1)
-      : null;
-
-    const filtered = records.filter((record) => {
-      const recordDate = new Date(record.created_at);
-
-      const matchesParking =
-        filters.parkingId === "all" ||
-        record.parking_id.toString() === filters.parkingId;
-
-      const matchesStatus =
-        filters.status === "all" ||
-        record.status === filters.status;
-
-      const matchesStart =
-        !startDate || recordDate >= startDate;
-
-      const matchesEnd =
-        !endDate || recordDate <= endDate;
-
-      return (
-        matchesParking &&
-        matchesStatus &&
-        matchesStart &&
-        matchesEnd
-      );
+    onFilter({
+      parkingId: filters.parkingId,
+      status: filters.status,
+      startDate: getTehranStartOfDay(filters.startDate),
+      endDate: getTehranEndOfDay(filters.endDate),
     });
-
-    onFilter(filtered);
   };
 
   const handleReset = () => {
     setFilters(initialFilters);
-    onFilter(records);
+    onFilter(initialFilters);
   };
 
   return (

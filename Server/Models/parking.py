@@ -9,7 +9,7 @@ class Parking(BaseModel):
     status: str
 
 
-class ParkingRecordResponse(BaseModel):
+class ParkingRecord(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
@@ -17,3 +17,9 @@ class ParkingRecordResponse(BaseModel):
     distance: float
     status: str
     created_at: datetime
+
+class ParkingHistoryResponse(BaseModel):
+    items: list[ParkingRecord]
+    has_next: bool
+    limit: int
+    offset: int

@@ -1,11 +1,12 @@
 from fastapi import FastAPI, status, Depends, WebSocket, WebSocketDisconnect, Query
-from Models.parking import Parking, ParkingRecordResponse
+from Models.parking import Parking, ParkingHistoryResponse
 from DataBase.connection import engine, get_db
 from DataBase.base import Base
 from Schema.parking import ParkingRecord, ParkingSlot
 from sqlalchemy.orm import Session
 from sqlalchemy import select, desc
 from WebSocket.manager import ConnectionManager
+from fastapi.middleware.cors import CORSMiddleware
 
 
 Base.metadata.create_all(engine)
@@ -14,6 +15,14 @@ app = FastAPI(
     title="Smart-Parking API",
     description="Backend API for Smart-Parking platform",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 manager = ConnectionManager()
@@ -85,17 +94,51 @@ def get_current_status_for_all(db: Session = Depends(get_db)):
     else:
         return []
 
-@app.get("/parking/records/", response_model= list[ParkingRecordResponse])
-def get_parking_history(db: Session= Depends(get_db), limit: int= Query(default= None , gt=0, le=100), offset: int= Query(default=0, ge=0)):
-    if limit:
-        stmt = select(ParkingRecord).limit(limit).offset(offset).order_by(desc(ParkingRecord.created_at))
 
-        record= db.execute(stmt).scalars().all()
+from datetime import datetime
 
-        return record
-    else:
-        stmt = select(ParkingRecord).order_by(desc(ParkingRecord.created_at))
-        
-        record= db.execute(stmt).scalars().all()
-        
-        return record
+@app.get(
+    "/parking/records/",
+    response_model=ParkingHistoryResponse
+)
+def get_parking_history(
+    db: Session = Depends(get_db),
+    limit: int = Query(default=10, gt=0, le=100),
+    offset: int = Query(default=0, ge=0),
+    parking_id: int | None = Query(default=None, gt=0),
+    status: str | None = Query(default=None),
+    start_date: datetime | None = Query(default=None),
+    end_date: datetime | None = Query(default=None),
+):
+    stmt = select(ParkingRecord)
+
+    if parking_id is not None:
+        stmt = stmt.where(ParkingRecord.parking_id == parking_id)
+
+    if status:
+        stmt = stmt.where(ParkingRecord.status == status.upper())
+
+    if start_date:
+        stmt = stmt.where(ParkingRecord.created_at >= start_date)
+
+    if end_date:
+        stmt = stmt.where(ParkingRecord.created_at <= end_date)
+
+    records = db.execute(
+        stmt.order_by(
+            desc(ParkingRecord.created_at),
+            desc(ParkingRecord.id)
+        )
+        .offset(offset)
+        .limit(limit + 1)
+    ).scalars().all()
+
+    has_next = len(records) > limit
+    records = records[:limit]
+
+    return {
+        "items": records,
+        "has_next": has_next,
+        "limit": limit,
+        "offset": offset
+    }
