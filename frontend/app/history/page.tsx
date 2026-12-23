@@ -1,7 +1,13 @@
 
+"use client";
+
+import { useState } from "react";
+
 import HistoryStats, {
   type HistoryRecord,
 } from "@/components/History/HistoryStats/HistoryStats";
+
+import HistoryFilters from "@/components/History/HistoryFilters/HistoryFilters";
 
 const demoRecords: HistoryRecord[] = [
   {
@@ -35,9 +41,17 @@ const demoRecords: HistoryRecord[] = [
 ];
 
 export default function HistoryPage() {
+  const [filteredRecords, setFilteredRecords] =
+    useState<HistoryRecord[]>(demoRecords);
+
   return (
     <div>
-      <HistoryStats records={demoRecords} />
+      <HistoryStats records={filteredRecords} />
+
+      <HistoryFilters
+        records={demoRecords}
+        onFilter={setFilteredRecords}
+      />
     </div>
   );
 }
