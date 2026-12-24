@@ -1,0 +1,458 @@
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.pageHeader,
+.filterTitle,
+.statTop,
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pageHeader h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.pageHeader p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.refreshButton,
+.applyButton,
+.resetButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.refreshButton {
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.refreshButton:hover {
+  background: var(--surface-hover);
+}
+
+.refreshButton:disabled,
+.applyButton:disabled,
+.resetButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.filterCard,
+.statCard,
+.rateCard,
+.chartCard,
+.tableCard {
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.filterCard {
+  padding: 20px;
+}
+
+.filterTitle {
+  justify-content: flex-start;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.filterTitle h2,
+.cardHeader h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.filterControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.dateField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.dateField label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.dateInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.dateInput:focus {
+  border-color: var(--primary);
+}
+
+.filterActions {
+  display: flex;
+  gap: 8px;
+}
+
+.applyButton {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.applyButton:hover {
+  background: var(--primary-hover);
+}
+
+.resetButton {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.resetButton:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.validationError {
+  margin-top: 12px;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.statCard {
+  padding: 20px;
+  min-width: 0;
+}
+
+.statTop {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.statIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.statCard strong {
+  display: block;
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  direction: ltr;
+  text-align: right;
+}
+
+.primary .statIcon {
+  color: var(--primary-light);
+  background: var(--primary-muted);
+}
+
+.success .statIcon {
+  color: var(--success);
+  background: var(--success-muted);
+}
+
+.info .statIcon {
+  color: var(--info);
+  background: var(--info-muted);
+}
+
+.danger .statIcon {
+  color: var(--danger);
+  background: var(--danger-muted);
+}
+
+.rateCard {
+  padding: 20px;
+}
+
+.rateHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.rateHeader strong {
+  color: var(--success);
+  font-size: 20px;
+  direction: ltr;
+}
+
+.progressTrack {
+  height: 9px;
+  margin-top: 18px;
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.progressValue {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--success);
+  transition: width 300ms ease;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chartCard,
+.tableCard {
+  padding: 20px;
+  min-width: 0;
+}
+
+.cardHeader {
+  margin-bottom: 20px;
+}
+
+.cardHeader h2 {
+  color: var(--text-primary);
+}
+
+.cardHeader span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.chartWrapper {
+  height: 300px;
+  width: 100%;
+  min-width: 0;
+}
+
+.chartLoading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tableWrapper table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.tableWrapper th {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tableWrapper td {
+  color: var(--text-secondary);
+  font-size: 13px;
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tableWrapper tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tableWrapper tbody tr:hover {
+  background: var(--surface);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.statusOccupied {
+  color: var(--success);
+  background: var(--success-muted);
+}
+
+.statusAvailable {
+  color: var(--info);
+  background: var(--info-muted);
+}
+
+.statusError {
+  color: var(--danger);
+  background: var(--danger-muted);
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  color: var(--danger);
+  background: var(--danger-muted);
+  font-size: 13px;
+}
+
+.errorBox button {
+  margin-right: auto;
+  color: var(--text-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    gap: 18px;
+  }
+
+  .pageHeader h1 {
+    font-size: 20px;
+  }
+
+  .filterControls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filterActions {
+    grid-column: 1 / -1;
+  }
+
+  .filterActions button {
+    flex: 1;
+  }
+
+  .chartCard,
+  .tableCard,
+  .filterCard {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    align-items: flex-start;
+  }
+
+  .pageHeader h1 {
+    font-size: 19px;
+  }
+
+  .pageHeader p {
+    font-size: 11px;
+  }
+
+  .refreshButton {
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .statsGrid {
+    gap: 10px;
+  }
+
+  .statCard {
+    padding: 14px;
+  }
+
+  .statTop {
+    font-size: 11px;
+  }
+
+  .statIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .statCard strong {
+    font-size: 23px;
+    margin-top: 14px;
+  }
+
+  .filterControls {
+    grid-template-columns: 1fr;
+  }
+
+  .filterActions {
+    grid-column: auto;
+  }
+
+  .chartWrapper {
+    height: 260px;
+  }
+
+  .rateHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

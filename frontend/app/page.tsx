@@ -51,7 +51,6 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // دریافت وضعیت فعلی جایگاه‌ها
   const fetchSlots = useCallback(async () => {
     const response = await fetch(`${API_URL}/parking/slots`);
 
@@ -64,7 +63,6 @@ export default function DashboardPage() {
     setSlots(data);
   }, []);
 
-  // دریافت فعالیت‌های اخیر
   const fetchActivities = useCallback(async () => {
     const response = await fetch(
       `${API_URL}/parking/records/?limit=5&offset=0`
@@ -88,7 +86,6 @@ export default function DashboardPage() {
     setActivities(formattedActivities);
   }, []);
 
-  // دریافت اطلاعات اولیه داشبورد
   useEffect(() => {
     let cancelled = false;
 
@@ -146,7 +143,6 @@ export default function DashboardPage() {
     };
   }, []);
 
-  // اتصال WebSocket
   useEffect(() => {
     let socket: WebSocket | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
@@ -223,7 +219,6 @@ export default function DashboardPage() {
         }
       };
 
-      // خطای اتصال در رویداد close مدیریت می‌شود.
       currentSocket.onerror = () => {};
 
       currentSocket.onclose = () => {
