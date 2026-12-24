@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -16,6 +17,11 @@ import {
 } from "lucide-react";
 
 import styles from "./Sidebar.module.css";
+
+const WS_URL = "ws://127.0.0.1:8000/ws/parking";
+const RECONNECT_DELAY = 3000;
+
+type ConnectionStatus = "connecting" | "connected" | "disconnected";
 
 const menuItems = [
   {
@@ -42,9 +48,95 @@ const menuItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+
   const [isOpen, setIsOpen] = useState(false);
+  const [connectionStatus, setConnectionStatus] =
+    useState<ConnectionStatus>("connecting");
+
+  useEffect(() => {
+    let socket: WebSocket | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let isActive = true;
+
+    const connect = () => {
+      if (!isActive) return;
+
+      setConnectionStatus("connecting");
+
+      try {
+        socket = new WebSocket(WS_URL);
+
+        socket.onopen = () => {
+          if (!isActive) return;
+
+          setConnectionStatus("connected");
+        };
+
+        socket.onclose = () => {
+          if (!isActive) return;
+
+          setConnectionStatus("disconnected");
+
+          reconnectTimer = setTimeout(() => {
+            connect();
+          }, RECONNECT_DELAY);
+        };
+
+        // خطاهای WebSocket معمولاً با onclose دنبال می‌شوند.
+        // برای جلوگیری از شلوغ شدن Console چیزی لاگ نمی‌کنیم.
+        socket.onerror = () => {};
+      } catch {
+        if (!isActive) return;
+
+        setConnectionStatus("disconnected");
+
+        reconnectTimer = setTimeout(() => {
+          connect();
+        }, RECONNECT_DELAY);
+      }
+    };
+
+    // تأخیر کوتاه برای جلوگیری از اتصال اضافی در React Strict Mode
+    const initialTimer = setTimeout(connect, 0);
+
+    return () => {
+      isActive = false;
+
+      clearTimeout(initialTimer);
+
+      if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+      }
+
+      if (socket) {
+        socket.onopen = null;
+        socket.onclose = null;
+        socket.onerror = null;
+        socket.onmessage = null;
+
+        if (
+          socket.readyState === WebSocket.CONNECTING ||
+          socket.readyState === WebSocket.OPEN
+        ) {
+          socket.close();
+        }
+      }
+    };
+  }, []);
 
   const closeSidebar = () => setIsOpen(false);
+
+  const statusText = {
+    connecting: "در حال اتصال",
+    connected: "متصل",
+    disconnected: "قطع‌شده",
+  };
+
+  const statusClass = {
+    connecting: styles.statusConnecting,
+    connected: styles.statusConnected,
+    disconnected: styles.statusDisconnected,
+  };
 
   return (
     <>
@@ -76,13 +168,17 @@ export default function Sidebar() {
       <button
         type="button"
         aria-label="بستن منو"
-        className={`${styles.overlay} ${isOpen ? styles.overlayVisible : ""}`}
+        className={`${styles.overlay} ${
+          isOpen ? styles.overlayVisible : ""
+        }`}
         onClick={closeSidebar}
       />
 
       {/* Sidebar */}
       <aside
-        className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ""}`}
+        className={`${styles.sidebar} ${
+          isOpen ? styles.sidebarOpen : ""
+        }`}
       >
         {/* Brand */}
         <div className={styles.brand}>
@@ -138,16 +234,24 @@ export default function Sidebar() {
 
         {/* Connection Status */}
         <div className={styles.connection}>
-          <div className={styles.connectionIcon}>
+          <div
+            className={`${styles.connectionIcon} ${
+              statusClass[connectionStatus]
+            }`}
+          >
             <Wifi size={20} />
           </div>
 
           <div className={styles.connectionInfo}>
             <span>وضعیت سیستم</span>
 
-            <div className={styles.connectionStatus}>
+            <div
+              className={`${styles.connectionStatus} ${
+                statusClass[connectionStatus]
+              }`}
+            >
               <span className={styles.statusDot} />
-              <span>متصل</span>
+              <span>{statusText[connectionStatus]}</span>
             </div>
           </div>
         </div>

@@ -123,6 +123,7 @@
   color: #fff;
 }
 
+
 /* =========================
    Connection Status
 ========================= */
@@ -148,9 +149,8 @@
   align-items: center;
   justify-content: center;
 
-  color: var(--success);
-  background: var(--success-muted);
   border-radius: var(--radius-md);
+  transition: var(--transition);
 }
 
 .connectionInfo {
@@ -169,20 +169,61 @@
   align-items: center;
   gap: 7px;
 
-  color: var(--success);
   font-size: 13px;
   font-weight: 600;
+  transition: var(--transition);
 }
 
 .statusDot {
   width: 8px;
   height: 8px;
 
-  background: var(--success);
   border-radius: 50%;
+  transition: var(--transition);
+}
 
+/* Connected */
+.statusConnected {
+  color: var(--success);
+}
+
+.connectionIcon.statusConnected {
+  background: var(--success-muted);
+}
+
+.statusConnected .statusDot {
+  background: var(--success);
   box-shadow: 0 0 8px var(--success);
 }
+
+/* Disconnected */
+.statusDisconnected {
+  color: var(--danger);
+}
+
+.connectionIcon.statusDisconnected {
+  background: var(--danger-muted);
+}
+
+.statusDisconnected .statusDot {
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger);
+}
+
+/* Connecting */
+.statusConnecting {
+  color: var(--warning);
+}
+
+.connectionIcon.statusConnecting {
+  background: var(--warning-muted);
+}
+
+.statusConnecting .statusDot {
+  background: var(--warning);
+  box-shadow: 0 0 8px var(--warning);
+}
+
 
 /* =========================
    Mobile Elements
