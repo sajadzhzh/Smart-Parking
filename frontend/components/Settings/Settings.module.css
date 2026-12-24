@@ -1,0 +1,464 @@
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pageHeader h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.pageHeader p {
+  margin-top: 7px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.card {
+  padding: 22px;
+  background: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.sectionHeader h2 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sectionHeader p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.headerIcon,
+.infoIcon,
+.systemIcon,
+.technologyIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--primary-light);
+  background: var(--primary-muted);
+  border-radius: 12px;
+}
+
+.headerIcon {
+  width: 42px;
+  height: 42px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.infoIcon {
+  width: 42px;
+  height: 42px;
+}
+
+.infoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.infoContent span,
+.systemContent span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.infoContent strong {
+  color: var(--text-primary);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.readOnlyNote {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--primary-muted);
+  color: var(--primary-light);
+  font-size: 12px;
+}
+
+.refreshButton {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.refreshButton:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.systemOverview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.systemItem {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.systemIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.systemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.systemContent strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lastActivity {
+  font-size: 11px !important;
+}
+
+.statusDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotSuccess {
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
+}
+
+.dotDanger {
+  background: var(--danger);
+}
+
+.dotWarning {
+  background: var(--warning);
+}
+
+.textSuccess {
+  color: var(--success) !important;
+}
+
+.textDanger {
+  color: var(--danger) !important;
+}
+
+.textWarning {
+  color: var(--warning) !important;
+}
+
+.sensorSection {
+  margin-top: 24px;
+}
+
+.sensorHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sensorHeader h3,
+.technologySection h3 {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sensorHeader span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.sensorGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sensorItem {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.sensorItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.sensorItem strong {
+  font-size: 13px;
+}
+
+.distance {
+  color: var(--text-muted);
+  font-size: 11px;
+  direction: ltr;
+  text-align: right;
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 100px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.lastCheck {
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.aboutTop {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.projectLogo {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  color: var(--primary-light);
+  background: var(--primary-muted);
+  border-radius: 16px;
+}
+
+.aboutTop h3 {
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.aboutTop p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.version {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 9px;
+  color: var(--primary-light);
+  background: var(--primary-muted);
+  border-radius: 20px;
+  font-size: 10px;
+  direction: ltr;
+}
+
+.technologySection {
+  margin-top: 24px;
+}
+
+.technologySection h3 {
+  margin-bottom: 15px;
+}
+
+.technologyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.technologyItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.technologyIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.technologyItem div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.technologyItem strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.technologyItem span {
+  color: var(--text-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.aboutFooter {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media (max-width: 1100px) {
+  .sensorGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technologyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    gap: 16px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .pageHeader h1 {
+    font-size: 21px;
+  }
+
+  .systemOverview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader h1 {
+    font-size: 19px;
+  }
+
+  .pageHeader p {
+    font-size: 11px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sensorGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .technologyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .infoItem,
+  .systemItem {
+    padding: 13px;
+  }
+
+  .aboutTop {
+    padding: 14px;
+  }
+}
